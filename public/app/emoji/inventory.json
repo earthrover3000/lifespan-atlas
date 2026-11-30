@@ -24,6 +24,12 @@
   "asset": true
  },
  {
+  "glyph": "📖",
+  "cps": "1f4d6",
+  "count": 8,
+  "asset": true
+ },
+ {
   "glyph": "🔗",
   "cps": "1f517",
   "count": 8,
@@ -60,12 +66,6 @@
   "asset": true
  },
  {
-  "glyph": "📖",
-  "cps": "1f4d6",
-  "count": 6,
-  "asset": true
- },
- {
   "glyph": "⏭️",
   "cps": "23ed-fe0f",
   "count": 6,
@@ -86,6 +86,12 @@
  {
   "glyph": "🎯",
   "cps": "1f3af",
+  "count": 5,
+  "asset": true
+ },
+ {
+  "glyph": "🏁",
+  "cps": "1f3c1",
   "count": 5,
   "asset": true
  },
@@ -350,12 +356,6 @@
  {
   "glyph": "🎢",
   "cps": "1f3a2",
-  "count": 2,
-  "asset": true
- },
- {
-  "glyph": "🏁",
-  "cps": "1f3c1",
   "count": 2,
   "asset": true
  },
