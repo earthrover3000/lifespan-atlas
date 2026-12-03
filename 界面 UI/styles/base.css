@@ -437,7 +437,7 @@ button.button, .controls-row .lock-controls > button,
    pill style from 2026-11-16 until then). A row that switches the WHOLE
    VIEW of a page is underlined tabs (`.tabs`, below). A row of OPTIONS
    inside a view — a filter, a pick of names, a scale — is these rounded
-   pills, lifted from 疗愈 Healing's chips.
+   pills, lifted from 疗愈日志 Healing Log's chips.
    The stats pages' radio and checkbox rows (.view-toggle, .series-toggle,
    .group-toggle) are these pills too (user decision 2026-11-23): the input
    is hidden and its label is the pill.
@@ -804,7 +804,7 @@ table { width: 100%; border-collapse: collapse; }
 .toc details > ol { margin-top: 0.3rem; }
 
 /* A FOLD — a section that opens and shuts (user decision 2026-11-08:
-   "the style SSOTs with other interface apps"). Healing's
+   "the style SSOTs with other interface apps"). Healing Log's
    `details.fold` (its old page's `details.crit`), lifted onto the shelf
    so every interface folds alike; 生活自理 Life Skills' Checklist
    uses it, and controls.js `wireFoldAll` / `rememberFolds` drive it. */

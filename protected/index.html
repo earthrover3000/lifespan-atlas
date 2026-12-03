@@ -508,7 +508,7 @@ button.button, .controls-row .lock-controls > button,
    pill style from 2026-11-16 until then). A row that switches the WHOLE
    VIEW of a page is underlined tabs (`.tabs`, below). A row of OPTIONS
    inside a view — a filter, a pick of names, a scale — is these rounded
-   pills, lifted from 疗愈 Healing's chips.
+   pills, lifted from 疗愈日志 Healing Log's chips.
    The stats pages' radio and checkbox rows (.view-toggle, .series-toggle,
    .group-toggle) are these pills too (user decision 2026-11-23): the input
    is hidden and its label is the pill.
@@ -875,7 +875,7 @@ table { width: 100%; border-collapse: collapse; }
 .toc details > ol { margin-top: 0.3rem; }
 
 /* A FOLD — a section that opens and shuts (user decision 2026-11-08:
-   "the style SSOTs with other interface apps"). Healing's
+   "the style SSOTs with other interface apps"). Healing Log's
    `details.fold` (its old page's `details.crit`), lifted onto the shelf
    so every interface folds alike; 生活自理 Life Skills' Checklist
    uses it, and controls.js `wireFoldAll` / `rememberFolds` drive it. */
@@ -1825,9 +1825,9 @@ a.app-card:hover {
 </head>
 <body>
 <div class="container">
-<nav class="breadcrumb" aria-label="Breadcrumb"><a href="app/">Lifespan Atlas</a> <span class="sep">›</span> <span aria-current="page">Protected Index</span></nav>
+<nav class="breadcrumb" aria-label="Breadcrumb" data-root="Lifespan Atlas"><a href="app/">Lifespan Atlas</a> <span class="sep">›</span> <span aria-current="page">Protected Index</span></nav>
 <h1><span class="wordmark" style="font-family: 'Caveat', cursive; font-weight: 600; font-size: 1.27em; line-height: 1">Lifespan Atlas</span></h1>
-<p class="head-meta"><a href="stats/">110,875 lines 📊</a> ✦ Last updated <time datetime="2026-12-02T16:08:20Z" title="2026-12-02 16:08 UTC" class="relative-time">2026-12-02</time></p>
+<p class="head-meta"><a href="stats/">110,875 lines 📊</a> ✦ Last updated <time datetime="2026-12-03T02:05:27Z" title="2026-12-03 02:05 UTC" class="relative-time">2026-12-03</time></p>
 <div class="filter-row">
   <input type="search" class="filter" placeholder="Search…" aria-label="Search entries on this page">
   <select class="tier-nav" onchange="if(this.value)location.href=this.value" aria-label="Switch index">
@@ -2141,7 +2141,7 @@ function untilText(seconds) {
   // (today): {days, future, body} — body in full words, whole DAYS below
   // `daysUpTo` — 70, the workshop's one threshold (user decision
   // 2026-11-18; 60 before) — calendar months and years from there.
-  // `daysUpTo` Infinity counts in days for ever (Healing's
+  // `daysUpTo` Infinity counts in days for ever (Healing Log's
   // "Days ago" switch).
   const calendarParts = (e, r, daysUpTo = 70) => {
     const days = Math.round((e - r) / 86400000);
