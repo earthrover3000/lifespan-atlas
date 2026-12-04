@@ -199,8 +199,11 @@ li.entry-grid:not(:has(> .uid, > .tag)) > .li-text {
 .uid { margin-left: 0.5rem; font-family: ui-monospace, SFMono-Regular, Menlo,
   Consolas, monospace; font-size: 0.78em; color: var(--muted); }
 .uid.missing { color: #c0392b; font-family: inherit; }
-/* The Chinese twin — stacked on its own line under the English, tight + muted. */
-.zh { display: block; margin-top: 1px; }
+/* The Chinese twin — stacked on its own line under the English, tight + muted.
+   `.en` is the same twin the other way round, for a pair whose Chinese
+   leads (Procurement's Sourcing, user decision 2026-12-03: "make chinese
+   more prominent" — the Chinese is what goes in a shop's search box). */
+.zh, .en { display: block; margin-top: 1px; }
 /* AN ENTRY'S FIELDS, ONE STYLE EACH (user decision 2026-10-25: "unify
    field names and styles and SSOT them"). The Planning Room's names, and
    the Death Plan's since that day:
@@ -211,10 +214,10 @@ li.entry-grid:not(:has(> .uid, > .tag)) > .li-text {
      always shown under its line, and so reads as a card's SECOND LINE
      does — the Chinese twin's type, one rule for both (user, same day:
      "the same font as 列出并记录…"). */
-.zh, .field-detail { color: var(--muted); font-size: 0.85em;
+.zh, .en, .field-detail { color: var(--muted); font-size: 0.85em;
   line-height: 1.3; }
 .li-title { display: block; font-weight: 600; }
-.li-title > .zh { font-weight: 400; }
+.li-title > .zh, .li-title > .en { font-weight: 400; }
 .field-detail { white-space: pre-wrap; margin: 1px 0 0; }
 .li-detail { white-space: pre-wrap; color: var(--muted);
   font-size: 0.88rem; margin: 0.15rem 0 0.3rem; }
@@ -481,6 +484,10 @@ a.plan-legend-label:hover { color: var(--text); text-decoration: underline; }
    takes the text cursor back, since it is there to be read and selected. Which
    rows HAVE a body is said by the indicator below, not by the cursor. */
 .li-detail > summary { display: none; }
+/* The day an entry was added (entry_ids `added:`, 2026-12-03), under its
+   body: small, grey, one line — a fact about the entry, not part of it. */
+.li-detail .detail-added { white-space: normal; font-size: 0.85em;
+                           color: var(--muted); margin-top: 0.3rem; }
 /* EVERY entry is clickable now, not just the ones that open: a click selects,
    and selection is the point (user decision 2026-08-25). */
 .container:not(.editing) section li { cursor: pointer; }
@@ -692,3 +699,25 @@ h2.section-title > .section-chevron { bottom: 0.3rem; }
 /* ---- Groups (app-list style) ---- */
 .group { margin-bottom: 2rem; counter-increment: g; counter-reset: s; }
 .group > h2.section-title::before { content: counter(g) ". "; }
+
+/* ---- The Links tab (plan-links.js, user decision 2026-12-03) ----
+   One list per plan section: a link, then its note, muted. Editing turns
+   each row into its three fields and its ↑ ↓ ✕, the add button under it
+   worn as the entries' ➕ Add item is. */
+.link-list { list-style: none; padding-left: 0; margin: 0 0 0.6rem; }
+.link-row { padding: 0.25rem 0; }
+.link-note { color: var(--muted); }
+.link-row.editing { display: flex; flex-wrap: wrap; gap: 0.4rem;
+                    align-items: center; }
+.link-row.editing input {
+  font: inherit; font-size: 0.9rem; color: var(--text);
+  background: transparent; border: 1px solid var(--border);
+  border-radius: 4px; padding: 0.2rem 0.4rem;
+}
+.link-row.editing .link-title { flex: 1 1 10rem; }
+.link-row.editing .link-url { flex: 2 1 14rem; }
+.link-row.editing .link-note { flex: 2 1 12rem; }
+.link-btn, .add-link { background: none; border: none; color: var(--muted);
+                       cursor: pointer; font-size: 0.85rem; padding: 0 0.2rem; }
+.link-btn:hover, .add-link:hover { color: var(--accent); }
+.link-btn:disabled { opacity: 0.3; cursor: default; }
