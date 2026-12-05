@@ -42,11 +42,14 @@
     <script>
       (function () {
         try {
-          var pair = (localStorage.getItem("lifespan-atlas:brand-hex") || "").split("|");
-          if (pair.length !== 2) return;
           var pref = localStorage.getItem("la-theme-pref");
           var dark = pref === "dark" || (pref !== "light" &&
             window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          // The browser's own controls follow the theme from the first
+          // paint (theme/GlobalStyles restamps it on every toggle).
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+          var pair = (localStorage.getItem("lifespan-atlas:brand-hex") || "").split("|");
+          if (pair.length !== 2) return;
           var hex = dark ? pair[1] : pair[0];
           if (/^#[0-9a-fA-F]{6}$/.test(hex)) {
             document.documentElement.style.setProperty("--la-brand", hex);
@@ -82,7 +85,7 @@
          falls back to the graphite DEFAULT rather than a retired colour. */
       html, body { margin: 0; padding: 0; min-height: 100vh; background: var(--la-brand, #33383D); }
     </style>
-    <script type="module" crossorigin src="./assets/index-DtT1yy4w.js"></script>
+    <script type="module" crossorigin src="./assets/index-CEdD6hX2.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-CQl4siy5.css">
     <script>
       try {
