@@ -622,8 +622,13 @@ span.sealed-value:has(> .sealed-bar) { display: inline-flex;
   padding: 0.14em 0.32em; vertical-align: middle; }
 div.sealed-value:has(> .sealed-bar) { display: flex;
   padding: 0.14em 0.32em; }
+/* So does a description line drawn as a block span (Death Plan's
+   Pipeline stage and Schedule phase descriptions, `.phase-desc`): as a
+   plain block its bar sat on a whole text line and its 」 hung 5px
+   below the Chinese line's (user 2026-12-11). */
 span.sealed-value.zh:has(> .sealed-bar),
-span.sealed-value.en:has(> .sealed-bar) { display: flex; }
+span.sealed-value.en:has(> .sealed-bar),
+span.sealed-value.field-detail:has(> .sealed-bar) { display: flex; }
 .sealed-value:has(> .sealed-bar)::before { left: 0; top: 0; }
 .sealed-value:has(> .sealed-bar)::after { right: 0; bottom: 0; }
 /* The floating panel (edit-mode.js `openPopover`): settings-panel.css,
