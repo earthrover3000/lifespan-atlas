@@ -579,6 +579,10 @@ a.plan-legend-label:hover { color: var(--text); text-decoration: underline; }
 .sealed-value.sealed-b:not(:empty)::before,
 .sealed-value.sealed-b:not(:empty)::after {
   border-color: var(--sealed-b-mark); }
+/* Lent to an assistant for now (`.sealed-lent`): amber, at full strength. */
+.sealed-value.sealed-lent:not(:empty)::before,
+.sealed-value.sealed-lent:not(:empty)::after {
+  border-color: var(--sealed-lent-mark); opacity: 1; }
 div.sealed-value { width: fit-content; max-width: 100%;
   box-sizing: border-box; }
 /* So is a twin line (`.zh` / `.en`, a block span: the Death Plan's
