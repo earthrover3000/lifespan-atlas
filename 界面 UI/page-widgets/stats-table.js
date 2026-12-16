@@ -543,15 +543,17 @@ whenSettled(function () {
       // ── One year at a time, ending at a solstice (user decisions
       // 2026-12-15) ────────────────────────────────────────────────────
       // The event-marks engine's Solstice-back rule, which the atlas's Pulse
-      // runs too: the year that opens ENDS at the next solstice after
-      // today, December or June, and reaches back a year — today always in
-      // its second half, the chart mostly past. The arrows step half a
-      // year, solstice to solstice, back to the first year holding a
-      // reading; none after the one that opens. The days come from
+      // runs too: the year that opens ENDS at the next solstice after the
+      // data, December or June, and reaches back a year — the chart mostly
+      // past. THE PROJECTION IS DATA (user decision 2026-12-15): while it is
+      // on, the data ends where it does, so the year may be a later one;
+      // the window is always one year long and nothing is rescaled. The
+      // arrows step half a year, solstice to solstice (how far: firstIdx,
+      // lastIdx). The days come from
       // data-chart-solstices (source_stats/solstices.py: the atlas's
       // December solstices and the real June ones, UTC days). A December
-      // year is named by its last day's year ("2026"), a June one by its
-      // month too ("June 2027"). That morning the chart offered December
+      // year is named by its last day's year ("2026"), a June one by its two
+      // halves ("2026 H2 & 2027 H1"), the names of 2026-12-13, restored. That morning the chart offered December
       // | Block, a year or a block at a time, and until then half years
       // through the June solstices (decision of 2026-12-13).
       // A day is the reader's local date as UTC-midnight ms, the marks
@@ -568,37 +570,45 @@ whenSettled(function () {
       const firstDataDay = localDayMs(Math.min(...rawPoints
         .map(p => Date.parse(p.ts)).filter(Number.isFinite)));
       const todayDay = localDayMs(+now);
-      const yearNameOf = endMs => {
+      const yearNameOf = (startMs, endMs) => {
         const last = new Date(endMs - DAY_MS);
         const y = last.getUTCFullYear();
-        return last.getUTCMonth() === 11 ? `${y}` : `June ${y}`;
+        return last.getUTCMonth() === 11 ? `${y}`
+          : `${new Date(startMs).getUTCFullYear()} H2 & ${y} H1`;
       };
       const years = [];
       for (let i = 2; i < solMs.length; i++) {
         const startMs = solMs[i - 2], endMs = solMs[i];
         if (endMs <= firstDataDay) continue;
-        years.push({ startMs, endMs, name: yearNameOf(endMs) });
-        if (endMs > todayDay) break;          // the one that opens
+        years.push({ startMs, endMs, name: yearNameOf(startMs, endMs) });
       }
-      let yearIdx = years.length - 1;
-      let yr = years.length ? years[yearIdx] : null;
-      // ── Projection widens the year (user decision 2026-12-15) ─────────
-      // With the projection on, a year whose dashed line runs past its end
-      // reaches on, a solstice at a time, until the whole line fits; off,
-      // it is the year again. Only the year holding today: an earlier one
-      // has no projection in it.
       // `projReach`: where the drawn projection ends, NaN when off — bound
-      // once the projection is read (below); the first window predates it.
+      // once the projection is read (below); the first year predates it.
       let projReach = () => NaN;
-      const yearEndMs = () => {
-        const projEnd = projReach();
-        if (!yr || !(projEnd > yr.endMs)
-            || yr.startMs > todayDay || todayDay >= yr.endMs) {
-          return yr ? yr.endMs : NaN;
-        }
-        const reach = solMs.find(d => d >= projEnd);
-        return reach || solMs[solMs.length - 1];
+      // The year that opens: the first ending after the data's last day.
+      const openIdx = () => {
+        const end = Math.max(todayDay, projReach() || 0);
+        const i = years.findIndex(y => y.endMs > end);
+        return i < 0 ? years.length - 1 : i;
       };
+      // How far the arrows go (user decisions 2026-12-15). Back: never a
+      // year with more than half a year of it before the first reading
+      // (a chart under half a year old starts at the year that opens).
+      // On: ONE half-year past the year that opens, deliberately — that
+      // one is mostly future, the only view of what is ahead.
+      const HALF_YEAR_MS = 182.62 * DAY_MS;
+      const firstIdx = () => {
+        const open = openIdx();
+        const i = years.findIndex(
+          y => firstDataDay - y.startMs <= HALF_YEAR_MS);
+        return i < 0 ? open : Math.min(i, open);
+      };
+      const lastIdx = () => Math.min(openIdx() + 1, years.length - 1);
+      let yearIdx = openIdx();
+      let yr = years.length ? years[yearIdx] : null;
+      // Back to the year that opens — when the projection comes or goes;
+      // bound by the year arrows (below).
+      let reopenYear = () => {};
       // The All projects line BEFORE its first reading (source_stats.chart
       // `projection.back`, user decisions 2026-11-17): from 0 on `zero` to
       // that reading, shown from `from`. Read here, ahead of the forward
@@ -666,7 +676,7 @@ whenSettled(function () {
           }
           return;
         }
-        if (yr) { domainMinMs = yr.startMs; domainMaxMs = yearEndMs(); return; }
+        if (yr) { domainMinMs = yr.startMs; domainMaxMs = yr.endMs; return; }
         domainMinMs = Math.min(+dates[0],
                                backSpan ? backSpan.fromMs : Infinity);
         domainMaxMs = Math.max(dataEndMs, winEndMs);
@@ -1404,7 +1414,8 @@ whenSettled(function () {
       if (projCb) projCb.addEventListener('change', () => {
         try { sessionStorage.setItem(projKey, projCb.checked ? 'on' : 'off'); }
         catch (e) { /* storage off */ }
-        applySpan();                         // the year may widen or not
+        reopenYear();                        // the data's end moved
+        applySpan();
       });
 
       // Count / delta formatting, shared by the hover readout below and the
@@ -1506,6 +1517,7 @@ whenSettled(function () {
                        label: z ? z.label : '' };
             });
           }
+          if (projOn()) reopenYear();
           if (zoomOn() || projOn()) applySpan();
           announceProjection();
         }
@@ -2995,7 +3007,8 @@ whenSettled(function () {
 
       // ── Year navigation: ‹ 2026 › ─────────────────────────────────────
       // Steps `years` half a year at a time; ‹ greys out at the first year
-      // with data, › at the one it opened on.
+      // with no more than half a year before the first reading (firstIdx),
+      // › half a year past the one that opens (lastIdx).
       if (yr) {
         // The server's whole-history date labels would mislabel a year.
         svg.querySelectorAll('.x-date-fallback').forEach(el => el.remove());
@@ -3021,8 +3034,8 @@ whenSettled(function () {
 
         function applyYear() {
           yr = years[yearIdx];
-          prevBtn.disabled = yearIdx <= 0;
-          nextBtn.disabled = yearIdx >= years.length - 1;
+          prevBtn.disabled = yearIdx <= firstIdx();
+          nextBtn.disabled = yearIdx >= lastIdx();
           setDomain();
           activeIdx = -1;
           reapply();
@@ -3034,8 +3047,8 @@ whenSettled(function () {
         // the span shown — wider than the year while a projection widens it.
         syncSpanNav = () => {
           const z = zoomOn();
-          prevBtn.disabled = z ? !canZoomBack() : yearIdx <= 0;
-          nextBtn.disabled = z ? !canZoomOn() : yearIdx >= years.length - 1;
+          prevBtn.disabled = z ? !canZoomBack() : yearIdx <= firstIdx();
+          nextBtn.disabled = z ? !canZoomOn() : yearIdx >= lastIdx();
           prevBtn.setAttribute('aria-label',
             z ? 'Previous block' : 'Half a year back');
           nextBtn.setAttribute('aria-label',
@@ -3054,8 +3067,9 @@ whenSettled(function () {
         };
         const stepYear = d => {
           const i = yearIdx + d;
-          if (i >= 0 && i < years.length) { yearIdx = i; applyYear(); }
+          if (i >= firstIdx() && i <= lastIdx()) { yearIdx = i; applyYear(); }
         };
+        reopenYear = () => { yearIdx = openIdx(); yr = years[yearIdx]; applyYear(); };
         const stepZoom = d => {
           if (d < 0 ? !canZoomBack() : !canZoomOn()) return;
           if (zoomBlocks.length) { zoomPos += d; setZoomPair(); }
@@ -3065,13 +3079,15 @@ whenSettled(function () {
         const stepSpan = d => (zoomOn() ? stepZoom(d) : stepYear(d));
         prevBtn.addEventListener('click', () => stepSpan(-1));
         nextBtn.addEventListener('click', () => stepSpan(1));
-        applyYear();
+        reopenYear();             // the projection may be on already
         // The year on screen, by name, for the alternates switch: two
         // charts may not start in the same year, so the index won't do.
         svg.chartApi.getYear = () => yr && yr.name;
         svg.chartApi.setYear = name => {
           const i = years.findIndex(y => y.name === name);
-          if (i >= 0 && i !== yearIdx) { yearIdx = i; applyYear(); }
+          if (i >= firstIdx() && i <= lastIdx() && i !== yearIdx) {
+            yearIdx = i; applyYear();
+          }
         };
       }
 
