@@ -222,6 +222,12 @@
   "asset": true
  },
  {
+  "glyph": "📌",
+  "cps": "1f4cc",
+  "count": 3,
+  "asset": true
+ },
+ {
   "glyph": "📤",
   "cps": "1f4e4",
   "count": 3,
@@ -404,12 +410,6 @@
  {
   "glyph": "📅",
   "cps": "1f4c5",
-  "count": 2,
-  "asset": true
- },
- {
-  "glyph": "📌",
-  "cps": "1f4cc",
   "count": 2,
   "asset": true
  },
