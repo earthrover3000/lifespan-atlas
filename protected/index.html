@@ -1843,9 +1843,11 @@ a.app-card:hover {
   /* Match the page-list and tier-nav link size (1.1rem) so the card name
      reads at the same typographic tier as other navigable items on the page.
      The card's icon + Open button already supply visual emphasis; the name
-     itself doesn't need to upsize to feel prominent. */
+     itself doesn't need to upsize to feel prominent. Bold, not 500 (user
+     decision 2026-12-28): the system's Noto Sans has no medium, so 500
+     drew as regular. */
   font-size: 1.1rem;
-  font-weight: 500;
+  font-weight: 700;
   line-height: 1.4;
   white-space: nowrap;
   overflow: hidden;
@@ -2310,7 +2312,7 @@ html:not(.index-searching) .row li.elsewhere-entry { display: none; }
 <div class="container">
 <nav class="breadcrumb" aria-label="Breadcrumb" data-root="Lifespan Atlas"><a href="app/">Lifespan Atlas</a> <span class="sep">›</span> <span aria-current="page">Protected Index</span></nav>
 <h1><span class="wordmark" style="font-family: 'Caveat', cursive; font-weight: 600; font-size: 1.27em; line-height: 1">Lifespan Atlas</span></h1>
-<p class="head-meta"><a href="stats/">113,672 lines 📊</a> ✦ Last updated <time datetime="2026-12-28T14:01:57Z" title="2026-12-28 14:01 UTC" class="relative-time">2026-12-28</time></p>
+<p class="head-meta"><a href="stats/">113,662 lines 📊</a> ✦ Last updated <time datetime="2026-12-28T14:26:52Z" title="2026-12-28 14:26 UTC" class="relative-time">2026-12-28</time></p>
 <div class="filter-row">
   <input type="search" class="filter" placeholder="Search…" aria-label="Search entries on this page">
   <select class="tier-nav" onchange="if(this.value)location.href=this.value" aria-label="Switch index">
