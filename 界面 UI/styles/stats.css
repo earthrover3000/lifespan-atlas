@@ -982,17 +982,19 @@ body:has(#view-ago:checked) .touched-ago { display: inline-block; }
 .compare .scope-dot { margin-right: 0.4rem; }
 /* A row that opens more under it, by the fold sections' ▸ and ▾. */
 .compare .row-fold {
-  all: unset; box-sizing: border-box; cursor: pointer;
+  all: unset; cursor: pointer;
 }
+/* A button's baseline is its last line's: a label in two would push the
+   numbers down to its second. */
+.compare tr:has(.row-fold) > * { vertical-align: top; }
 .compare .row-fold:hover { color: var(--text); }
 .compare .row-fold:focus-visible {
   outline: 2px solid var(--accent); outline-offset: 2px;
 }
 .compare .row-fold::after { content: '\00a0▸'; opacity: 0.55; }
 .compare .row-fold[aria-expanded="true"]::after { content: '\00a0▾'; }
-.compare .row-more :is(th, td) { font-size: 0.85em; }
 .compare .row-more th { padding-left: 1rem; }
-.compare .row-more td { color: var(--muted); }
+.compare .row-more td { color: var(--muted); font-size: 0.85em; }
 
 /* RANKING: a ranked table with scope pills over it and a hint when none is
    on (source_stats.ranking, 2026-12-28). Its columns have widths of their
